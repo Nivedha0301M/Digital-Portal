@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bank Exam Quiz</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+}
+
+/* ========================= */
+/* TIMER AREA */
+/* ========================= */
+
+#timer-container{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:#f4f6f9;
+    padding-bottom:10px;
+}
+
+#timer{
+    background:#222;
+    color:white;
+    padding:15px;
+    text-align:center;
+    font-size:22px;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+.timer-buttons{
+    text-align:center;
+}
+
+#pauseBtn,
+#resumeBtn{
+    padding:10px 20px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+    margin:5px;
+}
+
+#pauseBtn{
+    background:#ff9800;
+    color:white;
+}
+
+#resumeBtn{
+    background:#28a745;
+    color:white;
+}
+
+.question{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.question h3{
+    margin-bottom:15px;
+}
+
+.option{
+    display:block;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.option:hover{
+    background:#f0f0f0;
+}
+
+.selected{
+    background:#cfe2ff;
+    border:2px solid #0d6efd;
+}
+
+.mark-btn{
+    margin-top:10px;
+    padding:8px 15px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#ff9800;
+    color:white;
+}
+
+.marked{
+    background:#ffcc80 !important;
+}
+
+.review-marked{
+    background:#e0e0e0 !important;
+    border:2px solid #9e9e9e;
+}
+
+.clear-btn{
+    margin-top:10px;
+    margin-left:10px;
+    padding:8px 15px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#dc3545;
+    color:white;
+}
+
+.submit-btn{
+    width:100%;
+    padding:15px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    background:#28a745;
+    color:white;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+.result-box{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.review-btn{
+    padding:12px 20px;
+    margin-top:20px;
+    border:none;
+    border-radius:10px;
+    background:#007bff;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.review-question{
+    background:white;
+    padding:20px;
+    margin:20px 0;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.correct{
+    color:green;
+    font-weight:bold;
+}
+
+.wrong{
+    color:red;
+    font-weight:bold;
+}
+
+.unanswered{
+    color:orange;
+    font-weight:bold;
+}
+
+.correct-answer{
+    background:#d4edda;
+    padding:10px;
+    border-radius:8px;
+    margin-top:10px;
+}
+
+.disabled-option{
+    pointer-events:none;
+    opacity:0.6;
+}
+
+.disabled-btn{
+    opacity:0.6;
+    cursor:not-allowed;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Bank Exam MCQ Quiz</h1>
+
+<!-- ========================= -->
+<!-- TIMER -->
+<!-- ========================= -->
+
+<div id="timer-container">
+
+    <div id="timer">
+        Time Left: 20:00
+    </div>
+
+    <div class="timer-buttons">
+
+        <button id="pauseBtn" onclick="pauseTimer()">
+            Pause
+        </button>
+
+        <button id="resumeBtn" onclick="resumeTimer()" disabled>
+            Resume
+        </button>
+
+    </div>
+
+</div>
+
+<div id="quiz"></div>
+
+<button class="submit-btn" onclick="submitQuiz()">
+Submit Quiz
+</button>
+
+</div>
+
+<script>
+
+// ===============================
+// QUESTIONS AREA
+// ===============================
+
+const questions = [
+
+{q:"The Ministry of Statistics and Programme Implementation (MoSPI), in collaboration with the United Nations Resident Coordinator Office (UNRCO), developed the India Sustainable Development Goal (SDG) Dashboard to strengthen monitoring of national development indicators. The dashboard is primarily aligned with which framework for tracking India's progress toward the 2030 Sustainable Development Agenda?", options:["National Indicator Framework (NIF) for SDGs","Aspirational District Monitoring Framework (ADMF)","National Data Governance Framework (NDGF)","Sustainable Growth Performance Index (SGPI)"], answer:0},
+
+{q:"The newly launched India SDG Dashboard by MoSPI and UNRCO integrates data to facilitate evidence-based policymaking. Which of the following portals was specifically mentioned as providing time-series data on key macroeconomic indicators supporting the initiative?", options:["e-SamikSha Portal","e-Sankhyiki Portal","PM Gati Shakti Portal","National Data Analytics Portal"], answer:1},
+
+{q:"The India Sustainable Development Goal (SDG) Dashboard aims to improve transparency and monitoring of development outcomes. Which organization partnered with the Ministry of Statistics and Programme Implementation (MoSPI) in creating this platform?", options:["United Nations Development Programme (UNDP)","United Nations Economic and Social Commission for Asia and the Pacific (UNESCAP)","United Nations Resident Coordinator Office (UNRCO)","United Nations Environment Programme (UNEP)"], answer:2},
+
+{q:"To simplify tax compliance and improve taxpayer services, the Central Board of Direct Taxes (CBDT) launched an AI-enabled platform called ‘Kar Saathi’. This initiative was introduced under which broader reform programme?", options:["Digital Bharat Revenue Mission 2047","Mission Karmayogi 2.0","Policy Reform and Responsible Action for Mission Viksit Bharat (PRARAMBH) 2026","Taxpayer Facilitation and Governance Programme 2030"], answer:2},
+
+{q:"The ‘Kar Saathi’ AI-powered assistant launched by the Central Board of Direct Taxes (CBDT) has been designed to support taxpayers under which legislation?", options:["Income Tax Act, 1961","Income Tax Act, 2025","Direct Tax Code, 2025","Finance Act, 2024"], answer:1},
+
+{q:"The AI chatbot integrated into the ‘Kar Saathi’ platform aims to improve accessibility of tax-related services. Which of the following best describes one of its key features?", options:["Provides tax assistance exclusively in English","Generates automatic income tax refunds","Provides instant tax-related information in Hindi and English","Directly files returns without taxpayer verification"], answer:2},
+
+{q:"The Kar Saathi platform launched by CBDT seeks to consolidate taxpayer resources. Which of the following is a major objective of the portal?", options:["Integration of GST and customs systems only","Consolidation of all information related to income tax on a unified platform","Replacement of the Income Tax Department website","Monitoring state tax administrations"], answer:1},
+
+{q:"The Central Board of Direct Taxes (CBDT), which launched the Kar Saathi portal, was established in which year?", options:["1956","1961","1964","1967"], answer:2},
+
+{q:"The Mission Viksit Bharat vision seeks to transform India into a developed nation by a specified target year. The PRARAMBH 2026 initiative associated with Kar Saathi contributes toward achieving this broader national objective by which year?", options:["2035","2040","2047","2050"], answer:2},
+
+{q:"The National Institution for Transforming India (NITI Aayog) launched a new Central Probation Officer (CPO) Portal to strengthen governance and service delivery. What is the primary objective of this portal?", options:["Monitoring GST collections in real time","Real-time governance and last-mile service delivery improvement","Tracking public sector recruitment examinations","Digital management of judicial proceedings"], answer:1},
+
+{q:"The launch of the Central Probation Officer (CPO) Portal was announced by which senior official of NITI Aayog?", options:["B.V.R. Subrahmanyam","Suman Bery","Nidhi Chhibber","Amitabh Kant"], answer:2},
+
+{q:"Under the newly launched Central Probation Officer (CPO) Portal, field-level officers can contribute directly to governance processes. Which functionality is specifically available through the portal?", options:["Real-time uploading of field observations and implementation issues through mobile devices","Filing parliamentary questions online","Monitoring stock market transactions","Issuing digital land records"], answer:0},
+
+{q:"The National Institution for Transforming India (NITI Aayog) replaced which institution as India's premier public policy think tank?", options:["Finance Commission","Planning Commission","National Development Council","Economic Advisory Council"], answer:1},
+
+{q:"Which of the following correctly identifies the year in which NITI Aayog (National Institution for Transforming India) was established?", options:["2012","2014","2015","2016"], answer:2},
+
+{q:"The Prime Minister of India serves in which capacity within NITI Aayog?", options:["Governing Council Member","Chief Executive Officer (CEO)","Vice-Chairperson","Chairperson"], answer:3},
+
+{q:"The headquarters of the National Institution for Transforming India (NITI Aayog) is located in which city?", options:["Mumbai","Bengaluru","New Delhi","Hyderabad"], answer:2},
+
+{q:"The Ministry of Health and Family Welfare (MoHFW) launched the JANANI Platform (Journey of Antenatal, Natal and Neonatal Integrated Care) to strengthen healthcare monitoring. The platform is primarily focused on which sector?", options:["Rural infrastructure development","Maternal and child healthcare digital monitoring","Agricultural value chain management","Urban sanitation governance"], answer:1},
+
+{q:"The JANANI Platform introduced by the Ministry of Health and Family Welfare (MoHFW) was launched during which event?", options:["National Health Mission Conclave","National Digital Health Summit","10th edition of the National Summit on Innovation and Inclusivity","India Health Technology Forum 2026"], answer:2},
+
+{q:"The JANANI Platform is described as an upgraded version of which existing health information system?", options:["Ayushman Bharat Digital Mission Portal","Health Management Information System (HMIS)","Reproductive and Child Health (RCH) Portal","National Health Stack Platform"], answer:2},
+
+{q:"One of the major objectives of the JANANI Platform is to create a Longitudinal Digital Record System (LDRS). This system is intended to maintain continuous healthcare records for whom?", options:["All beneficiaries of Ayushman Bharat","Children below five years only","Women across reproductive stages","Accredited Social Health Activists (ASHAs) and Auxiliary Nurse Midwives (ANMs) only"], answer:2},
+
+];
+
+// ===============================
+// VARIABLES
+// ===============================
+
+let userAnswers = new Array(questions.length).fill(null);
+
+let markedForReview = new Array(questions.length).fill(false);
+
+let submitted = false;
+
+// ===============================
+// LOAD QUIZ
+// ===============================
+
+function loadQuiz(){
+
+    const quizDiv = document.getElementById("quiz");
+
+    questions.forEach((question,index)=>{
+
+        const qDiv = document.createElement("div");
+
+        qDiv.classList.add("question");
+
+        qDiv.id = `question_${index}`;
+
+        qDiv.innerHTML = `
+        <h3>Q${index+1}. ${question.q}</h3>
+        `;
+
+        question.options.forEach((option,optIndex)=>{
+
+            const opt = document.createElement("div");
+
+            opt.classList.add("option");
+
+            opt.innerText = option;
+
+            opt.onclick = ()=>selectOption(index,optIndex,opt);
+
+            opt.id = `q${index}_opt${optIndex}`;
+
+            qDiv.appendChild(opt);
+
+        });
+
+        // MARK BUTTON
+
+        const markBtn = document.createElement("button");
+
+        markBtn.innerText = "Mark For Review";
+
+        markBtn.classList.add("mark-btn");
+
+        markBtn.onclick = ()=>toggleMark(index,markBtn);
+
+        qDiv.appendChild(markBtn);
+
+        // CLEAR BUTTON
+
+        const clearBtn = document.createElement("button");
+
+        clearBtn.innerText = "Clear";
+
+        clearBtn.classList.add("clear-btn");
+
+        clearBtn.onclick = ()=>clearAnswer(index);
+
+        qDiv.appendChild(clearBtn);
+
+        quizDiv.appendChild(qDiv);
+
+    });
+
+}
+
+// ===============================
+// SELECT OPTION
+// ===============================
+
+function selectOption(qIndex,optIndex,element){
+
+    if(submitted) return;
+
+    userAnswers[qIndex] = optIndex;
+
+    const options = document.querySelectorAll(`[id^="q${qIndex}_opt"]`);
+
+    options.forEach(opt=>{
+        opt.classList.remove("selected");
+    });
+
+    element.classList.add("selected");
+
+}
+
+// ===============================
+// MARK FOR REVIEW
+// ===============================
+
+function toggleMark(index,button){
+
+    markedForReview[index] = !markedForReview[index];
+
+    const questionBox = document.getElementById(`question_${index}`);
+
+    if(markedForReview[index]){
+
+        button.classList.add("marked");
+
+        button.innerText = "Marked For Review";
+
+        questionBox.classList.add("review-marked");
+
+    }else{
+
+        button.classList.remove("marked");
+
+        button.innerText = "Mark For Review";
+
+        questionBox.classList.remove("review-marked");
+
+    }
+
+}
+
+// ===============================
+// CLEAR ANSWER
+// ===============================
+
+function clearAnswer(index){
+
+    if(submitted) return;
+
+    userAnswers[index] = null;
+
+    const options = document.querySelectorAll(`[id^="q${index}_opt"]`);
+
+    options.forEach(opt=>{
+        opt.classList.remove("selected");
+    });
+
+}
+
+// ===============================
+// SUBMIT QUIZ
+// ===============================
+
+function submitQuiz(){
+
+    if(submitted) return;
+
+    submitted = true;
+
+    clearInterval(timer);
+
+    let score = 0;
+
+    let correctCount = 0;
+    let wrongCount = 0;
+    let unansweredCount = 0;
+
+    questions.forEach((question,index)=>{
+
+        const userAns = userAnswers[index];
+
+        if(userAns === null){
+
+            unansweredCount++;
+
+        }
+        else if(userAns === question.answer){
+
+            score += 1;
+            correctCount++;
+
+        }
+        else{
+
+            score -= 0.25;
+            wrongCount++;
+
+        }
+
+    });
+
+    let attempted = correctCount + wrongCount;
+
+    let accuracy = attempted > 0
+    ? ((correctCount/attempted)*100).toFixed(2)
+    : 0;
+
+    document.body.innerHTML = `
+
+    <div class="container">
+
+        <div class="result-box">
+
+            <h1>Quiz Submitted ✅</h1>
+
+            <h2>Total Score: ${score.toFixed(2)}</h2>
+
+            <h3>Correct Answers: ${correctCount}</h3>
+
+            <h3>Wrong Answers: ${wrongCount}</h3>
+
+            <h3>Unanswered Questions: ${unansweredCount}</h3>
+
+            <h3>Accuracy: ${accuracy}%</h3>
+
+            <button class="review-btn" onclick="reviewAnswers()">
+            Review Answers
+            </button>
+
+            <div id="reviewSection"></div>
+
+        </div>
+
+    </div>
+
+    `;
+
+}
+
+// ===============================
+// REVIEW ANSWERS
+// ===============================
+
+function reviewAnswers(){
+
+    const reviewSection = document.getElementById("reviewSection");
+
+    let html = `<h1 style="margin-top:40px;">Review Section</h1>`;
+
+    questions.forEach((question,index)=>{
+
+        const userAns = userAnswers[index];
+
+        let status = "";
+        let marks = "";
+
+        if(userAns === null){
+
+            status = `<span class="unanswered">Unanswered</span>`;
+            marks = `0 Marks`;
+
+        }
+        else if(userAns === question.answer){
+
+            status = `<span class="correct">Correct ✅</span>`;
+            marks = `+1 Mark`;
+
+        }
+        else{
+
+            status = `<span class="wrong">Wrong ❌</span>`;
+            marks = `-0.25 Mark`;
+
+        }
+
+        html += `
+
+        <div class="review-question">
+
+            <h3>Q${index+1}. ${question.q}</h3>
+
+            <p>${status}</p>
+
+            <p><b>Marks:</b> ${marks}</p>
+
+            <p>
+            <b>Your Answer:</b>
+            ${
+                userAns === null
+                ? "Not Attempted"
+                : question.options[userAns]
+            }
+            </p>
+
+            <div class="correct-answer">
+            <b>Correct Answer:</b>
+            ${question.options[question.answer]}
+            </div>
+
+        </div>
+
+        `;
+
+    });
+
+    reviewSection.innerHTML = html;
+
+}
+
+// ===============================
+// TIMER
+// ===============================
+
+let time = 1200;
+
+let timer;
+
+let isPaused = false;
+
+function startTimer(){
+
+    timer = setInterval(()=>{
+
+        if(!isPaused){
+
+            let minutes = Math.floor(time/60);
+
+            let seconds = time%60;
+
+            document.getElementById("timer").innerText =
+            `Time Left: ${minutes}:${seconds < 10 ? '0'+seconds : seconds}`;
+
+            time--;
+
+            if(time < 0){
+
+                clearInterval(timer);
+
+                alert("Time is up! Quiz auto-submitted.");
+
+                submitQuiz();
+
+            }
+
+        }
+
+    },1000);
+
+}
+
+// ===============================
+// PAUSE TIMER
+// ===============================
+
+function pauseTimer(){
+
+    if(submitted) return;
+
+    isPaused = true;
+
+    document.getElementById("pauseBtn").disabled = true;
+
+    document.getElementById("resumeBtn").disabled = false;
+
+    // Disable options
+    document.querySelectorAll(".option").forEach(opt=>{
+        opt.classList.add("disabled-option");
+    });
+
+    // Disable buttons
+    document.querySelectorAll(".mark-btn, .clear-btn").forEach(btn=>{
+        btn.disabled = true;
+        btn.classList.add("disabled-btn");
+    });
+
+}
+// ===============================
+// RESUME TIMER
+// ===============================
+
+function resumeTimer(){
+
+    if(submitted) return;
+
+    isPaused = false;
+
+    document.getElementById("pauseBtn").disabled = false;
+
+    document.getElementById("resumeBtn").disabled = true;
+
+    // Enable options
+    document.querySelectorAll(".option").forEach(opt=>{
+        opt.classList.remove("disabled-option");
+    });
+
+    // Enable buttons
+    document.querySelectorAll(".mark-btn, .clear-btn").forEach(btn=>{
+        btn.disabled = false;
+        btn.classList.remove("disabled-btn");
+    });
+
+}
+// ===============================
+
+loadQuiz();
+
+startTimer();
+
+</script>
+
+</body>
+</html>
